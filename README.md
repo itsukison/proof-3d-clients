@@ -2,7 +2,11 @@
 
 A studio lead can scan five shoots, open the seven decisions that need a human, and see who takes over next. Photos waiting on the editor grow in place. Smaller prints keep the rest of the shoot in view. The curved wall opens at the root URL.
 
-## Run in a web preview
+## MeritFirst
+
+Use the [offline import guide](MERITFIRST.md) with the existing preview on port 3000. The standalone commands below are for a separate local checkout.
+
+## Run locally
 
 Use Node.js 18.3 or newer. From this directory run
 
