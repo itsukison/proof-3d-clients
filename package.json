@@ -1,0 +1,14 @@
+{
+  "name": "proof-3d-clients",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "preview": "node server.mjs --preview",
+    "build": "node build.mjs",
+    "test": "node --test tests/package.test.mjs",
+    "test:browser": "node tests/clients-3d.test.cjs && node tests/clients.test.cjs && node tests/clients-motion.test.cjs"
+  },
+  "engines": { "node": ">=18" }
+}

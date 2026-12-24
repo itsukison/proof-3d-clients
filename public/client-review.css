@@ -1,0 +1,312 @@
+/* The review stays on the same black tabletop as the client groups. */
+body:has(.clientReview),body:has(.clientWrap){background:#080809}
+.clientReview.workstation,.clientWrap,#panel.clientPreview{
+ --ink:#fafafa;--soft:#a6a6af;--sheet:#080809;--surface:#19191c;
+ color:var(--ink);background:var(--sheet);color-scheme:dark
+}
+.tone0{--accent:#75baff}
+.tone1{--accent:#ffc66b}
+.tone2{--accent:#ff7468}
+.clientReview.workstation{--bar:84px;--pad:clamp(20px,2.6vw,52px);--action:46px;--stock:#080809;isolation:isolate}
+.clientReview .pager{padding:0 26px;z-index:5}
+.clientReview .pager .return,.clientReview .reviewTools button{height:38px;border-radius:40px;background:#1b1b1d;padding:0 15px;font-size:14px}
+.clientReview .pager .return:after{display:none}
+.clientReview .pager button:hover,.clientReview .legend button:enabled:hover,.clientReview .pinButton:hover,.clientReview .pinButton[aria-pressed=true]{background:#ffffff19}
+.clientReview .reviewTools{font-size:14px;gap:10px}
+.clientReview .rail{gap:8px}
+.clientReview .rail .switch{height:36px;width:46px;opacity:.58}
+.clientReview .rail .switch.here{width:64px;outline:2px solid var(--accent);border-radius:6px}
+.clientReview .switch img{border-radius:5px}
+.clientReview .peek{background:#252527;color:white;box-shadow:0 8px 38px #0009}
+.clientReview .peek small{color:#ccc}
+.clientReview .rail .switch.held:after{filter:invert(1)}
+.clientReview .spread{padding:0 var(--pad) 20px;gap:var(--pad);grid-template-columns:minmax(0,1fr) clamp(370px,30vw,510px);max-width:max(89vw,1000px);margin:auto;width:100%;align-items:center}
+.clientReview.workstation .spread .evidence{
+ --space:max(415px,100svh - var(--bar) - 20px);
+ background:transparent;min-height:0;height:var(--space);padding:0;top:0;overflow:visible
+}
+.clientReview.workstation .spread .mount{width:min(100%,(var(--space) - 126px)*1.47)}
+.clientReview .proofTitle{display:flex;align-items:center;gap:12px;margin-bottom:16px;position:relative}
+.clientReview.workstation .spread .mount h1{margin:0;font-size:clamp(20px,1.7vw,32px);letter-spacing:-.035em;line-height:1.2}
+.proofTitle>span{color:var(--soft);font-size:15px;padding-left:2px}
+.browseRoll{gap:0;padding:3px 0 3px 5px}
+.browseRoll img{width:29px;height:30px;border-radius:5px;border:1.5px solid #101011;transition:transform .5s var(--ease)}
+.browseRoll img:first-child{transform:rotate(-13deg);margin-right:-15px}
+.browseRoll img:last-child{transform:rotate(13deg);margin-left:-15px}
+.browseRoll:hover img:first-child{transform:translateX(-6px) rotate(-21deg)}
+.browseRoll:hover img:last-child{transform:translateX(6px) rotate(21deg)}
+.proofTitle [data-do=expand]{margin-left:auto;width:34px;height:34px;background:#ffffff11;border-radius:50%}
+.proofTitle [data-do=expand]:hover{background:#fff2}
+.clientReview .mount>:is(.lookImage,.canvas,.compare,.collection,.contact){border-radius:13px;box-shadow:0 0 0 1px #ffffff19,0 16px 44px #0004}
+.clientReview .mount :is(.collection,.contact){gap:6px;box-shadow:none}
+.clientReview .mount :is(.collection button,.contact>*){border-radius:7px}
+.clientReview .contact span{background:#ff75650c;color:var(--accent);border:1px dashed #ff756588}
+.clientReview .collection.picking button:not(.included) span{color:black}
+.clientReview .legend{color:#bcbcc3;font-size:14px;gap:8px}
+.clientReview .legend>span:last-child{color:#d2d2d5;text-align:right}
+.clientReview .magnify,.clientReview .legend>.lineLink,.clientReview .reframe{background:#202023;border-radius:50px;padding:3px}
+.clientReview .magnify .pinButton{width:32px;height:32px}
+.clientReview .legend .lineLink,.clientReview .reframe{color:var(--ink);text-decoration:none;font-size:14px;min-height:32px;padding:0 13px;border-radius:26px}
+.clientReview .magnify .lineLink{margin-right:0}
+.clientReview .zoomValue{font-size:14px;height:32px;border-radius:20px}
+.clientReview .pin,.clientReview .pinNumber{background:var(--accent);color:#101012;font-weight:650}
+.clientReview .negativeSpace polyline{stroke:var(--accent)}
+.clientReview .negativeSpace .loss{fill:#ff594786}
+.clientReview .answerDesk{min-width:0;position:relative;align-self:center}
+.clientReview.workstation .spread .answerDesk .question{
+ --space:clamp(14px,2svh,20px);--copy:clamp(16px,1.18vw,19px);
+ height:clamp(448px,min(375px + 10vw,100svh - var(--bar) - 40px),552px);
+ padding:clamp(22px,2vw,33px);gap:var(--space);border-radius:26px;background:#171719;
+ border:1px solid #ffffff14;box-shadow:0 22px 55px #0003;justify-content:start;min-height:0
+}
+.clientReview .question .topline{justify-content:space-between}
+.clientReview .topline :is(.status,small){font-size:14px}
+.clientReview .topline .status{color:var(--accent)}
+.clientReview .status i{width:7px;height:7px;background:currentColor;box-shadow:0 0 12px color-mix(in srgb,currentColor 50%,transparent)}
+.clientReview.workstation .question h2{font-size:clamp(31px,min(2.85vw,5.5svh),46px);letter-spacing:-.045em;line-height:1.04;max-width:16ch;text-wrap:balance;margin-bottom:14px}
+.clientReview .question .qbody .context,.clientReview .question .direction,.clientReview .question .effect{color:#b6b6bd;font-size:var(--copy);line-height:1.42;text-wrap:pretty}
+.clientReview :is(.issue0,.issue3,.issue4) .qbody .context{color:#e5e5e9}
+.clientReview .reviewBody{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;margin:-6px;padding:6px}
+.clientReview .reviewBody>.toolbox{margin-top:var(--space)}
+.clientReview .question .topline,.clientReview .question .decision{flex:none}
+.clientReview .looks button small{display:none}
+.clientReview .reference,.clientReview .resolution summary{display:flex;align-items:center;gap:7px;color:#c5c5cc;font-size:14px}
+.clientReview .answerDesk .question .decision{position:static;display:block;background:transparent;padding:0}
+.clientReview .question .decision .effect{font-size:14px;color:#bdbdc4;margin-bottom:17px}
+.clientReview .question .actions{gap:8px;margin:0}
+.clientReview .question .actions button{min-height:42px;font-size:15px;padding-inline:16px}
+.clientReview .question .actions .skip{margin-left:-8px;padding-inline:8px;color:#bebec4}
+.clientReview .question .actions .solid,.clientWrap .solid{background:white;color:#111;min-width:0;gap:10px;padding-inline:19px}
+.clientReview .question .actions .solid:disabled{color:#aaaab0;background:#313134}
+.clientReview .question .actions .solid:enabled:hover{background:#e3e3e5}
+.clientReview .question .actions .secondary,.clientReview .question .pinRow.selected{background:#303033}
+.clientReview .question .actions .secondary:hover{background:#424246}
+.clientReview .question .looks,.clientReview .proofs{gap:11px}
+.clientReview .proofs{width:min(100%,30svh,272px)}
+.clientReview .sample{border-radius:8px}
+.clientReview .looks .picked .sample,.clientReview .proof[aria-pressed=true] .sample{outline-color:var(--accent)}
+.clientReview .looks button{font-size:15px}
+.clientReview .reference,.clientReview .resolution summary{cursor:pointer;margin-top:16px;position:relative;padding-block:4px}
+.clientReview .reference:hover,.clientReview .reference.picked,.clientReview .resolution summary:hover{color:var(--accent)}
+.clientReview .reference span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.clientReview .reference input{position:absolute;opacity:0;width:1px;height:1px}
+.clientReview .resolution summary svg:first-child{color:#8ed9ad}
+.clientReview .resolution[open] svg:last-child{transform:rotate(180deg)}
+.clientReview .resolution p{font-size:14px;color:#c8c8ce;margin-top:6px;line-height:1.4}
+.clientReview .proof>span:last-child{font-size:14px}
+.clientReview .proof>span:last-child svg{width:12px}
+.clientReview .pinRow.selected .pinNumber{box-shadow:0 0 0 2px #303033}
+.clientReview .pinRow.selected{flex-basis:min(100%,260px)}
+.clientReview .pinRow:focus-within{box-shadow:inset 0 0 0 1px var(--accent)}
+/* Use the gallery's composer, including its send edge, as one writing surface. */
+.clientReview .question:has(.composer) .reviewBody{flex:0 1 auto;min-height:70px}
+.clientReview .answerDesk .question:has(.composer) .decision{
+ flex:1 0 194px;min-height:0;display:flex;flex-direction:column;justify-content:flex-end
+}
+.clientReview .question .composer{
+ display:flex;flex-direction:column;gap:9px;min-height:0;max-height:310px;flex:auto;
+ margin:0 -10px -10px;padding:13px 16px 10px;border:none;border-radius:23px;
+ background:#262629;box-shadow:none
+}
+.clientReview .question .composer:focus-within{box-shadow:0 0 0 1px #ffffff42}
+.clientReview .composer .address{min-height:unset;padding:0;gap:2px 8px}
+.clientReview .composer .recipient{min-height:28px}
+.clientReview .composer .recipient small{margin-left:0;font-size:14px}
+.clientReview .composer textarea{
+ flex:1;min-height:2.8em;max-height:none;margin:0;padding:0;overflow-y:auto;
+ line-height:1.4;scrollbar-width:thin;field-sizing:fixed
+}
+.clientReview .composer .actions{margin:0 -6px}
+.clientReview .composer .actions .skip{margin-left:0}
+.clientReview .composer .previewLink{margin:0;padding:4px 8px;flex:none;font-size:14px}
+.clientReview .composer .previewLink img{height:24px;width:22px}
+.clientReview .previewLink{color:white;background:#ffffff0d}
+.clientReview .previewLink:hover{background:#fff2}
+.clientReview .previewLink img{border-color:#333}
+.clientReview.fullProof .answerDesk,.clientReview.fullProof .pager{display:none}
+.clientReview.fullProof .spread{grid-template-columns:minmax(0,1fr);padding:0 12px;min-height:100svh}
+.clientReview.fullProof .spread .evidence{--space:100svh;height:100svh}
+.clientReview.fullProof .spread .mount{width:min(100%,(100svh - 130px)*1.46)}
+.clientWrap p{color:#bebec4}
+.clientWrap .finalPrints>div{border-color:#27272a}
+
+/* A working roll and a private edition share controls, never selections. */
+#panel.clientPreview[open]{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:100dvh;width:100vw;
+ max-width:none;max-height:none;margin:0;padding:20px 3vw;gap:16px;border-radius:0;overflow:hidden
+}
+.previewHeader,.inspectStrip,.inspectCaption{display:flex;align-items:center;gap:12px;font-size:15px}
+.previewHeader strong{font-weight:540;font-size:22px;letter-spacing:-.03em}
+.previewHeader span{color:var(--soft)}
+.previewHeader .downloads{display:flex;align-items:center;gap:7px;margin-left:auto;cursor:pointer}
+.previewHeader .downloads:focus-within{outline:none}
+.previewHeader .downloads input{width:16px;height:16px;accent-color:#fff;cursor:pointer}
+.previewHeader .downloads input:focus-visible{outline:2px solid #75baff;outline-offset:3px}
+.previewHeader .circle{position:static;margin-left:auto;background:#242427}
+.previewHeader .downloads+.circle{margin-left:0}
+.inspectFace{display:flex;overflow:hidden;cursor:zoom-in;justify-self:center;max-width:100%;min-height:0}
+.inspectFace>*{width:auto;max-width:100%;object-fit:contain;border-radius:10px;transform-origin:var(--origin,center);transition:scale .32s var(--ease)}
+.inspectFace>svg{width:min(80vw,65vh);height:100%}
+.inspectFace[aria-pressed=true]{cursor:zoom-out}
+.inspectFace[aria-pressed=true]>*{scale:2.25}
+.inspectStrip,.inspectCaption{justify-content:center}
+.inspectStrip button{width:42px;height:42px;border-radius:30px;background:#242427}
+.inspectStrip button[data-do=pickPrint]{width:clamp(42px,6vw,76px);height:clamp(36px,4vw,52px);border-radius:6px;opacity:.6}
+.inspectStrip img{border-radius:inherit}
+.inspectStrip button[aria-pressed=true]{outline:2px solid white;outline-offset:2px;opacity:1}
+.inspectCaption{font-size:14px;color:#ddd;min-height:38px}
+.inspectCaption button{padding:9px 15px;border-radius:30px;background:white;color:#19191c}
+.inspectCaption svg{width:16px;height:16px}
+@media(max-width:1090px){
+ .clientReview.workstation{--pad:2.3vw}
+ .clientReview .rail{gap:6px}
+ .clientReview .rail .switch{height:30px;width:34px}
+ .clientReview .rail .switch.here{width:48px}
+ .clientReview .proofTitle{gap:9px}
+ .clientReview .legend .lineLink{padding-inline:8px}
+ .clientReview .legend{gap:5px;font-size:13px}
+ .clientReview .question .actions button{padding-inline:12px}
+}
+@media(min-width:801px) and (max-height:770px){
+ .clientReview.workstation{--bar:64px}
+ .clientReview.workstation .spread .answerDesk .question{padding:20px;--space:15px;--copy:16px}
+ .clientReview.workstation .question h2{font-size:34px;margin-bottom:14px}
+ .clientReview .spread{padding-bottom:8px}
+ .clientReview .looks .sample{max-height:12svh}
+ .clientReview .proofs{width:min(100%,30svh)}
+}
+@media(max-width:800px){
+ .clientReview.workstation{--bar:62px;--pad:16px}
+ .clientReview .pager{padding:0 var(--pad)}
+ .clientReview .spread{display:block;padding-bottom:16px}
+ .clientReview.workstation .spread .evidence{margin:0;height:auto;position:relative;padding:4px 0 8px}
+ .clientReview.workstation .spread .mount,.clientReview .answerDesk{width:min(100%,max(340px,56svh));margin:auto}
+ .clientReview.workstation .spread .mount h1{font-size:19px}
+ .clientReview .proofTitle{margin-bottom:8px;gap:8px}
+ .clientReview .proofTitle>span{font-size:13px;padding-left:8px}
+ .clientReview .browseRoll img{width:24px;height:25px}
+ .clientReview .legend{margin-top:7px;min-height:38px}
+ .clientReview .legend .lineLink,.clientReview .legend button{font-size:13px}
+ .clientReview .legend .pinButton{width:31px}
+ .clientReview.workstation .spread .answerDesk .question{height:clamp(440px,51svh,480px);padding:18px;--space:15px;border-radius:20px;--copy:16px}
+ .clientReview.workstation .question h2{margin-bottom:12px;max-width:none;font-size:30px;text-wrap:pretty}
+
+ .clientReview .looks .sample{margin-bottom:6px}
+ .clientReview .question .decision .effect{margin-bottom:12px}
+ .clientReview .question .pinRow.selected{gap:5px}
+ .clientReview.fullProof .spread .evidence{min-height:100svh}
+ .clientReview.fullProof .spread .mount{width:100%}
+}
+@media(max-width:640px){
+ .clientReview .pager{padding:0 9px}
+ .clientReview .rail .peek{display:none}
+ .clientReview .pager .return,.clientReview .reviewTools button{padding:0;width:35px;height:35px}
+ .clientReview .rail{gap:4px}
+ .clientReview .rail .switch{width:5.1vw!important;height:6.2vw!important}
+ .clientReview .rail button:not(.switch){width:6vw}
+ .clientReview .rail .switch.here{width:8vw!important}
+ .inspectStrip{gap:7px;min-width:0}
+ .inspectStrip button[data-do=pickPrint]{min-width:0}
+ .inspectStrip :is([data-do=printPrev],[data-do=printNext]){flex:none}
+ .inspectStrip button{width:32px;height:32px}
+ .inspectStrip button[data-do=pickPrint]{width:12vw}
+ .inspectCaption{gap:8px;flex-wrap:wrap}
+ .previewHeader{gap:6px;flex-wrap:wrap;padding-right:46px;min-height:32px}
+ .previewHeader strong{font-size:19px}
+ .previewHeader .downloads{margin-left:0;font-size:14px;min-height:32px;flex-basis:100%}
+ .previewHeader span{font-size:14px}
+ #panel .previewHeader .circle{position:absolute;top:14px;right:12px}
+}
+@media(max-width:380px){
+ .clientReview.workstation .spread .answerDesk .question{height:480px}
+ .clientReview.issue5 .legend>span:first-child{display:none}
+ .clientReview .legend .editionCount{margin-right:auto}
+ .clientReview.workstation{--pad:9px}
+ .clientReview .question .actions button,.clientReview .question .actions .solid{font-size:14px;padding-inline:10px;gap:5px}
+ .clientReview .proofTitle{gap:6px}
+ .clientReview .proofTitle>span{font-size:12px}
+ .clientReview .legend .pinButton{width:28px}
+ .clientReview .magnify .zoomValue{width:38px}
+ .clientReview .question .actions{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .clientReview *,.clientPreview *{animation:none!important;transition:none!important}
+}
+
+/* Keep the handoff log on the client canvas. */
+body:has(:is(.clients,.clientReview,.clientWrap)) #panel.contactSheet{
+ --ink:#fafafa;--soft:#b8b8c0;color:var(--ink);background:#111113;
+ & .sheetTop{background:#111113ef}
+ & :is(.result,.printMeta),& h3,& .record.featured p{color:#c5c5ca}
+ & :is(.circle,.sentCopy,ul,.awaiting .status){background:#29292c}
+ & .jumpToOpen img{border-color:#151517}
+ & .printSet i{color:#ffa295;background:#3c2525}
+ & .awaiting .status.s0 i{background:#75baff}
+ & .awaiting .status.s1 i{background:#ffc66b}
+ & .awaiting .status.s2 i{background:#ff7468}
+}
+@media(max-width:480px){
+ .clientReview .question .proofs{width:min(100%,235px)}
+ .clientReview .question .looks .sample{aspect-ratio:1.65}
+ .clientReview .answerDesk .question .reference,.clientReview .resolution summary{margin-top:10px}
+ .clientReview.workstation .spread .answerDesk .question{--space:12px;padding:16px}
+ .clientReview .question .qbody .context{line-height:1.32;font-size:16px}
+ .clientReview .question .composer{gap:7px;padding-top:10px}
+ .clientReview .question .composer .recipient{flex-basis:160px}
+ .clientReview .question .composer .recipient input{font-size:16px}
+ .clientReview .question .decision .effect{margin-bottom:10px}
+}
+.refLine,.refChoice{display:flex;align-items:center;gap:10px;min-width:0}
+.refChoice{margin-top:12px;color:#c3c3cc;font-size:14px}
+.refChoice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refChoice img{width:42px;height:36px;border-radius:6px}
+.refChoice[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:2px}
+.refLine .reference{flex-shrink:0}
+.clientReview.workstation .spread .proofTitle h1{transform:none}
+
+/* The same running board stays mounted below the proof, out of the tab order. */
+.clients[inert]{position:fixed;inset:0;pointer-events:none}
+.clients[inert] :is(.clientBar,.clientFoot){visibility:hidden}
+.clients[inert] .clientStage{overflow:visible}
+.clients[inert] .clientPlane{transform:none!important;--inv:1!important}
+.clients[inert] .clientGroup{transform:translate(var(--rest-x),var(--rest-y)) scale(var(--rest-scale))}
+.clients[inert] :is(.clientName,.clientPrint>span,.lifted,.detached:before){visibility:hidden}
+.clients[inert] .clientPrint{opacity:.37;box-shadow:none;transition:opacity .45s}
+.clients[inert] .clientPrint.agentActive{opacity:.78;box-shadow:0 0 0 1px #fff6}
+.clients[inert] .lifted{opacity:0}
+.clientReview.workstation{
+ position:relative;z-index:1;background:transparent;
+}
+.clientReview .pager{background:linear-gradient(#080809dc,transparent)}
+.clientReview .reviewTools .reviewLive{padding:0;width:38px}
+.clientReview .reviewLive.running{color:#90debb}
+.clientReview .legend,.clientReview .proofTitle{text-shadow:0 1px 6px #000}
+.clientReview .proofTitle [data-do=expand]{background:#222225}
+.clientReview .spread .mount .contact,.clientReview .spread .mount .collection{background:#080809}
+.clientReview.workstation.fullProof{background:#080809}
+.clientFlight img{transform-origin:0 0}
+.clientFlight{z-index:9;box-shadow:0 12px 50px #0004}
+@media(max-width:640px){
+ .clientReview .reviewTools{gap:4px}
+ .clientReview .reviewTools .reviewLive{width:32px;height:32px}
+ .clientReview .pager .rail{left:46%}
+}
+
+.clientReview.workstation::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse closest-side,#080809 52%,#080809a3 85%,#08080900 133%)
+}
+.clientFlight.returningProof{transform-origin:0 0;border-radius:13px;--stock:#080809}
+.returningProof.mount>*{position:absolute;inset:0;width:100%;height:100%}
+.clients[inert] .clientGroup:has(.resuming){z-index:6}
+.clients[inert] .clientGroup:has(.resuming) .routinePass .operator{opacity:0}
+.clients[inert] .clientPrint.resuming,.clientGroup.settled:has(.resuming){opacity:1}
+.clientPrint.resuming>span{visibility:hidden}
+.clientPrint.resuming .operator{transform:scale(var(--inv))}
+.clients[inert] .resuming .operator{transform:none}
+.clientPrint.resuming .operator span{display:block;background:#ddfbe9;color:#132117;font-weight:550}
+.resumePass .tracks{position:absolute;inset:0;width:100%;height:100%;fill:#fff2;stroke:white;stroke-width:5;stroke-linecap:round}
+.resumePass .tracks g{opacity:.54}
+.resumePass .tracks .active{opacity:1;stroke:#ffe297;fill:#ffe29755}
+.resumePass .tracks .Protect{stroke:#96ffbf;fill:#96ffbf44}
+.resumePass .tracks polyline{fill:none;stroke-width:12}

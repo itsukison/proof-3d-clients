@@ -1,0 +1,308 @@
+/* Live studio. The filmstrip stays fixed in the header as prints move through it. */
+.studioReview.workstation{
+ --bar:clamp(64px,9.4svh,92px);--pad:clamp(24px,4vw,88px);--rim:12px;
+ --action:50px;--left:56%;--sheet:#fafaf9;
+ background:var(--sheet);
+}
+.studioReview .pager{padding-inline:calc(var(--rim) + 1.1vw);background:var(--sheet)}
+.studioReview .rail{left:50%;right:auto;transform:translateX(-50%);gap:7px}
+.studioReview .rail .switch{opacity:.66;position:relative;transition:opacity .2s,transform .3s var(--ease)}
+.studioReview .rail .switch:is(.here,:hover,:focus-visible){opacity:1}
+.studioReview .rail .switch.here{outline-offset:2px;margin:0 3px}
+.studioReview .rail .switch.held{opacity:1}
+.studioReview .rail .switch.held:after{
+ content:'';position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;
+ background:linear-gradient(to right,var(--ink) 2px,transparent 2px 4px,var(--ink) 4px) center/6px 7px no-repeat white
+}
+.studioReview .rail .switch:not(.here):hover{transform:translateY(-3px) scale(1.08)}
+.studioReview .rail button:not(.switch):hover{background:#0001}
+.studioReview .reviewTools,.studioReview .return{display:flex;gap:18px;align-items:center;font-size:15px}
+.studioReview .return{gap:10px}
+.reviewTools>span{font-variant-numeric:tabular-nums;color:var(--soft);padding-right:6px}
+.reviewTools button{height:44px}
+.studioReview .spread{padding:0 0 var(--rim) var(--rim);grid-template-columns:calc(var(--left) - 6px) minmax(0,1fr)}
+.studioReview.workstation .spread .evidence{
+ align-self:start;position:sticky;top:var(--rim);height:calc(100svh - var(--bar) - var(--rim));min-height:440px;
+ background:var(--stock);border-radius:14px;padding:var(--pad);overflow:hidden
+}
+.studioReview.workstation .spread .mount{
+ width:min(100%,max(460px,103svh - 105px));max-width:none;padding:0;aspect-ratio:auto;
+}
+.studioReview.workstation .spread .mount h1{
+ position:static;color:var(--ink);mix-blend-mode:normal;transform:none;
+ font-size:min(7.6vw,11.3svh);line-height:1.04;letter-spacing:-.062em;margin:0 0 clamp(14px,2.7svh,36px) -.04em
+}
+.studioReview .mount>:is(.lookImage,.compare,.contact,.collection,.canvas){border-radius:6px}
+.studioReview .legend{margin-top:12px;font-size:15px;min-height:38px}
+.studioReview .legend .lineLink,.studioReview .reframe{border:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#1d1d1f66;min-height:36px}
+.studioReview .legend .lineLink:hover,.studioReview .reframe:hover{text-decoration-color:currentColor}
+.studioReview .magnify{gap:2px}
+.studioReview .magnify .lineLink{margin-right:12px}
+.studioReview .magnify .pinButton{width:36px;height:36px}
+.studioReview .magnify [data-do=pan]{margin-right:8px}
+.studioReview .zoomValue{font-size:15px}
+.studioReview .zoomValue:disabled{opacity:1}
+.studioReview .collection:not(.picking){touch-action:pan-y}
+
+.studioReview.workstation .spread .question{
+ --copy:clamp(16px,1.3vw,21px);--space:clamp(16px,2.8svh,32px);
+ padding:clamp(22px,5svh,76px) var(--pad) clamp(20px,4svh,60px);
+ display:flex;align-self:stretch;align-items:stretch;gap:var(--space);min-height:0;
+ margin:0 auto;max-width:800px;justify-content:flex-start
+}
+.studioReview .topline{justify-content:space-between;gap:10px}
+.studioReview .topline small:before{display:none}
+.studioReview.workstation .question h2{
+ max-width:14ch;line-height:1;letter-spacing:-.052em;
+ font-size:clamp(38px,min(4.6vw,8.1svh),82px);margin:0 0 var(--space) -.03em;
+}
+.studioReview .question .qbody .context,.studioReview .direction{font-size:var(--copy);line-height:1.4;color:#515153;max-width:42ch}
+.studioReview .question .qbody .source+.context{font-size:calc(var(--copy)*1.18);color:var(--ink);letter-spacing:-.02em;line-height:1.28;max-width:37ch}
+.studioReview .source{font-size:14px;margin-bottom:7px}
+.studioReview .sample{border-radius:6px}
+.studioReview .looks,.studioReview .proofs{gap:14px}
+.studioReview .proofs{width:min(100%,46svh)}
+.studioReview .proof>span:last-child{justify-content:space-between}
+.studioReview .looks .sample{max-height:18svh}
+/* One strip of details. Only the current detail opens into a note. */
+.studioReview .question .pinList{
+ display:flex;gap:10px;align-items:center;max-height:none;overflow:auto hidden;
+ border:none;scrollbar-width:thin;padding:4px 0;overscroll-behavior-x:contain
+}
+.studioReview .pinList:empty{display:none}
+.studioReview .question .pinList:not(:empty){margin-top:0}
+.studioReview .question .effect:empty{display:none}
+.studioReview .pinRow{
+ display:flex;flex:0 0 auto;gap:8px;height:64px;border:0;border-radius:16px;
+ padding:6px 0;align-items:center
+}
+.studioReview .pinRow.selected{
+ flex:1 0 min(100%,215px);background:#eeefed;padding:6px 8px 6px 6px
+}
+.studioReview .markSample{position:relative;flex:none;width:52px;height:52px}
+.markSample svg{width:100%;height:100%;border-radius:11px;transition:transform .2s}
+.markSample:hover svg{transform:scale(1.04)}
+.studioReview .markSample .pinNumber{
+ display:grid;place-items:center;position:absolute;right:-3px;bottom:-1px;
+ font-size:12px;width:21px;height:21px;box-shadow:0 0 0 2px var(--sheet)
+}
+.studioReview .pinRow.selected .pinNumber{box-shadow:0 0 0 2px #eeefed}
+.studioReview .pinRow input{flex:1;min-width:0;padding:0 5px;height:40px;outline:none;font-size:16px}
+.studioReview .pinRow:focus-within{box-shadow:inset 0 0 0 1.5px #0003}
+.studioReview .pinRow .pinButton{flex:none;color:var(--soft);width:40px;height:40px}
+.studioReview .pinRow .pinButton svg{width:17px}
+.studioReview .pin:not([aria-current]){width:23px;height:23px;font-size:13px}
+.studioReview .pin[aria-current]{box-shadow:0 0 0 2px white,0 0 0 7px #fff4,0 2px 6px #0007}
+/* Keep the decision at the outer edge, separate from leaving it open. */
+.studioReview .question .decision{display:block;margin-top:auto;padding:0;background:transparent}
+.studioReview .question .effect{max-width:none;font-size:clamp(15px,1.1vw,18px);line-height:1.38;margin:0 0 18px}
+.studioReview .actions{gap:10px;justify-content:flex-end}
+.studioReview .actions button{padding:0 22px;min-height:var(--action);font-size:16px}
+.studioReview .actions .solid{min-width:138px;gap:16px}
+.studioReview .actions .solid svg{width:18px;transition:translate .28s var(--ease)}
+.studioReview .actions .solid:enabled:hover svg{translate:3px 0}
+.studioReview .issue1 .actions .solid:enabled:hover svg{translate:none}
+.studioReview .actions .skip{padding-inline:10px;margin-left:-10px;margin-right:auto}
+.studioReview .skip:after{inset-inline:10px}
+.studioReview .actions .solid:disabled{color:#68686b;background:#e8e8e9}
+.studioReview .actions .secondary{background:#1d1d1f0d}
+.studioReview .actions .secondary:enabled:hover{background:#1d1d1f1a}
+.studioReview .actions .secondary:disabled{opacity:.62}
+
+.studioReview .question:has(.composer) .decision{margin:0}
+.studioReview .question .qbody .effect{margin:0}
+@media(min-width:801px){
+ .studioReview.workstation .spread .question{
+  padding-block:clamp(26px,8svh,95px);--space:clamp(18px,3svh,40px)
+ }
+ .studioReview.workstation .spread .question:has(.composer){
+  padding-block:4svh 9svh;justify-content:center;gap:clamp(22px,3.7svh,44px)
+ }
+ .studioReview .question .decision>.effect{margin-bottom:22px}
+}
+/* Drafts share the same address line, expanding text field and send edge. */
+.studioReview .composer{
+ --inset:20px;--action:44px;
+ background:white;border:1px solid #1d1d1f26;border-radius:25px;
+ box-shadow:0 2px 5px #16161405,0 8px 24px #16161408;
+ padding:0 var(--inset);font-size:16px;cursor:default;
+ transition:border-color .2s,box-shadow .2s
+}
+.studioReview .composer:focus-within{border-color:#1d1d1f66;box-shadow:0 4px 18px #1d1d1f0c}
+.studioReview .address,.studioReview .composer label,.studioReview .recipient{
+ display:flex;align-items:center;gap:10px;min-width:0;padding:0;border:none
+}
+.studioReview .address{min-height:58px;flex-wrap:wrap;gap:0 14px;padding:7px 0}
+.studioReview .recipient{flex:1 1 175px;min-height:36px}
+.studioReview .recipient>span,.studioReview .recipient small{color:var(--soft);font-size:15px}
+.studioReview .recipient small{margin-left:auto}
+.studioReview .composer .access{gap:6px;cursor:pointer;font-size:14px;color:#4d4d51;position:relative;min-height:36px}
+.studioReview .composer :is(input,select){font:inherit;width:100%;border:none;min-width:0;padding:0;background:none;color:inherit;line-height:1.4;border-radius:4px}
+.studioReview .composer select{appearance:none;width:auto;field-sizing:content;cursor:pointer;padding:6px 20px 6px 25px}
+.studioReview .composer label svg{align-self:center;pointer-events:none;color:var(--soft)}
+.studioReview .access svg{position:absolute;left:3px}
+.studioReview .access svg:last-child{left:auto;right:0}
+.studioReview .composer label:focus-within{outline:none}
+.studioReview .composer :is(input,select):focus-visible{outline:2px solid #447bdf;outline-offset:2px}
+.studioReview .composer textarea{
+ field-sizing:content;resize:none;font-size:var(--copy);background:none;line-height:1.45;
+ margin:6px 0 20px;padding:0;min-height:4.35em;height:auto;max-height:max(6em,23svh);
+ border:none;border-radius:0;outline:none;letter-spacing:-.008em;user-select:text
+}
+.studioReview .composer .actions{margin:0 -9px 11px 0}
+.studioReview .composer .actions .solid{min-width:0;padding-inline:21px 16px;gap:10px}
+.studioReview .composer .actions .solid:enabled:hover svg{translate:0 -2px}
+.studioReview .composer .actions button{font-size:15px}
+
+body:has(.wrapup) header{display:none}
+.wrapup{min-height:100svh;padding:6vh 5vw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px}
+.wrapup h1{font-size:clamp(46px,7.7vw,148px);letter-spacing:-.06em;line-height:1;outline:none}
+.wrapup p{max-width:40ch;font-size:clamp(17px,1.35vw,22px);color:#555;line-height:1.4;text-wrap:balance}
+.wrapup>div:last-child{display:flex;gap:26px;margin-top:14px}
+.finalPrints{display:flex;justify-content:center;margin-block:5vh}
+.finalPrints>div{width:min(16vw,24svh);aspect-ratio:1.4;margin:0 -2.8vw;transform:translateY(calc(var(--i)*var(--i)*3%)) rotate(calc(var(--i)*6deg));border:4px solid white;box-shadow:0 5px 16px #0002;border-radius:7px;overflow:hidden}
+.finalPrints svg{width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){
+ .finalPrints>div{animation:filePrint .55s var(--ease) backwards;animation-delay:calc((var(--i) + 3)*42ms)}
+ @keyframes filePrint{from{opacity:0;transform:translateX(calc(var(--i)*-50%))}}
+}
+
+@media(min-width:901px) and (max-width:1120px){
+ .studioReview.workstation{--pad:3vw;--left:54%}
+}
+@media(min-width:801px) and (max-width:980px){
+ .studioReview.workstation{--pad:2.6vw;--left:52%}
+ .studioReview .composer{--inset:16px}
+ .studioReview .rail{gap:4px}
+ .studioReview .legend{font-size:14px;gap:10px}
+}
+@media(min-width:801px) and (max-height:740px){
+ .studioReview.workstation{--action:44px}
+ .studioReview.workstation .spread .question{--space:15px;--copy:16px;padding-block:16px}
+ .studioReview.workstation .question h2{font-size:min(4.6vw,7.4svh)}
+ .studioReview .question .effect{margin-bottom:13px}
+ .studioReview .proofs{width:min(100%,40svh)}
+}
+@media(max-width:980px){
+ .studioReview .actions{gap:7px}
+ .studioReview .actions button{font-size:15px;padding-inline:16px}
+ .studioReview .actions .solid{min-width:112px;gap:10px}
+ .studioReview .reviewTools{gap:10px}
+ .reviewTools>span{padding-right:10px}
+ .studioReview .proof>span:last-child{font-size:14px}
+}
+@media(max-width:800px){
+ .studioReview.workstation{--action:46px;--rim:8px;--bar:60px;--pad:clamp(16px,5vw,36px)}
+ .studioReview .pager{padding-inline:16px}
+ .studioReview .reviewTools>span{display:none}
+ .studioReview .rail{gap:5px}
+ .studioReview .spread{padding:0;display:block}
+ .studioReview.workstation .spread .evidence{
+  margin:0 var(--rim);position:relative;top:auto;height:auto;min-height:0;max-height:none;
+  padding:18px calc(var(--pad) - var(--rim)) 10px
+ }
+ .studioReview.workstation .spread .mount{width:min(100%,max(335px,53svh))}
+ .studioReview.workstation .spread .mount h1{font-size:min(10.4vw,6svh);margin-bottom:12px}
+ .studioReview .legend{margin-top:4px;min-height:38px;font-size:14px}
+ .studioReview.workstation .spread .question{--space:16px;padding:22px var(--pad) max(18px,env(safe-area-inset-bottom));max-width:610px}
+ .studioReview.workstation .question h2{font-size:clamp(32px,8.8vw,46px);max-width:20ch;margin-bottom:14px}
+ .studioReview .question .qbody .source+.context{font-size:18px}
+ .studioReview .question .qbody .context,.studioReview .question .direction{max-width:none}
+ .studioReview .question .decision{position:static}
+ .studioReview .question .effect{margin-bottom:14px}
+ .studioReview .composer{--inset:16px}
+ .studioReview .composer textarea{margin-block:6px 15px;min-height:4.35em}
+ .studioReview .composer .actions{margin-right:-6px}
+ .studioReview .composer .recipient{flex-basis:162px}
+ .studioReview .composer .address{gap:0 9px;min-height:50px}
+ .studioReview .looks,.studioReview .proofs{gap:10px}
+ .studioReview .proofs{width:min(100%,340px)}
+ .studioReview .pinButton,.studioReview .magnify .pinButton{height:44px;width:40px}
+}
+@media(max-width:640px){
+ .studioReview .pager{padding-inline:8px}
+ .studioReview .pager .return,.studioReview .reviewTools button{width:44px;height:44px;gap:0}
+ .studioReview .pager .return span,.studioReview .reviewTools button span{display:none}
+ .studioReview .rail{gap:3px}
+ .studioReview .rail .switch.here{margin-inline:2px}
+ .studioReview .legend,.studioReview .legend>span:first-child,.studioReview .zoomValue{font-size:13px}
+ .studioReview .legend{gap:6px}
+ .studioReview .legend .magnify{gap:0}
+ .studioReview .magnify [data-do=pan],.studioReview .magnify .lineLink{margin-right:2px}
+ .studioReview .magnify .pinButton{width:35px}
+ .studioReview .zoomValue{width:45px}
+ .studioReview .question .topline :is(.status,small){font-size:14px}
+ .studioReview .composer .recipient{gap:7px}
+ .studioReview .question .pinList{gap:7px}
+ .studioReview .question .effect{font-size:14px}
+ .studioReview .actions button{padding-inline:13px}
+ .studioReview .actions .solid{min-width:106px}
+ .studioReview .looks button small{font-size:13px}
+ .studioReview .proof>span:last-child{font-size:13px}
+ .finalPrints>div{border-width:2px}
+}
+@media(max-width:365px){
+ .studioReview .rail .switch{width:20px!important}
+ .studioReview .rail{gap:2px}
+ .studioReview .actions button{padding-inline:10px;font-size:14px}
+ .studioReview .actions .solid{min-width:92px;gap:6px}
+ .studioReview .actions .skip{margin-left:0;padding-left:0}
+ .studioReview .issue6 .legend{flex-wrap:wrap}
+ .studioReview .magnify .pinButton{width:32px}
+}
+
+/* The filmstrip opens a larger print on hover or keyboard focus. */
+.studioReview .peek{
+ position:absolute;z-index:4;top:calc(100% + 12px);left:50%;width:196px;
+ text-align:left;border-radius:12px;background:white;padding:7px 7px 12px;
+ box-shadow:0 10px 32px #19171125,0 1px 3px #19171112;pointer-events:none;
+ transform-origin:top;transform:translate(-50%,-5px) scale(.92);opacity:0;
+ visibility:hidden;transition:opacity .16s,transform .32s var(--ease),visibility 0s .18s
+}
+.studioReview .peek img{height:118px;border-radius:7px}
+.studioReview .peek>span,.studioReview .peek small{display:block;margin:8px 6px 0;letter-spacing:-.01em}
+.studioReview .peek small{font-size:13px;margin-top:3px}
+@media(min-width:641px) and (hover:hover){
+ .studioReview .switch:is(:hover,:focus-visible){z-index:4}
+ .studioReview .switch:is(:hover,:focus-visible) .peek{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.2s}
+}
+.studioReview .previewLink{
+ display:flex;gap:10px;background:#f3f3f2;border-radius:12px;
+ padding:7px 12px 7px 9px;font-size:14px;margin:0 0 16px;letter-spacing:-.01em
+}
+.previewLink>span{display:flex;align-items:center;padding-right:5px}
+.previewLink img{width:26px;height:30px;border:1.5px solid white;border-radius:4px;margin-right:-13px;transition:transform .36s var(--ease)}
+.previewLink img:first-child{transform:rotate(-9deg)}
+.previewLink img:last-child{transform:rotate(9deg);margin:0}
+.previewLink svg{width:15px;height:15px;color:var(--soft)}
+.studioReview .previewLink:hover{background:#ececea}
+.previewLink:hover img:first-child{transform:translateX(-3px) rotate(-14deg)}
+.previewLink:hover img:last-child{transform:translateX(4px) rotate(13deg)}
+.studioReview .envelope textarea{min-height:2.9em}
+@media(max-width:800px){
+ .studioReview .previewLink{margin-bottom:10px}
+ .studioReview .question:has(.pinList) .decision{padding-bottom:8px}
+ .studioReview .pinRow{gap:5px;height:56px}
+ .studioReview .markSample{width:44px;height:44px}
+ .studioReview .pinRow .pinButton{width:36px}
+ .studioReview .question:not(:has(.pinList,.composer)) .decision{
+  position:sticky;z-index:2;bottom:0;padding-block:10px;background:var(--sheet)
+ }
+ .studioReview.workstation .spread .question{--space:13px;padding-block:16px max(8px,env(safe-area-inset-bottom))}
+ .studioReview .question .effect{margin-bottom:10px}
+}
+@media(max-width:640px){
+ .studioReview.workstation .spread .mount h1{font-size:9vw;margin-bottom:9px}
+ .studioReview .question .qbody .context,.studioReview .question .direction{line-height:1.3}
+ .studioReview .composer textarea{margin-block:5px 12px}
+ .studioReview .issue5 .legend>span:first-child{display:none}
+ .studioReview .editionCount{margin-right:auto}
+}
+
+/* Two full-size proofs travel on independent planes above the paper. */
+.studioReview .travellingPrint.mount{
+ position:fixed;z-index:7;pointer-events:none;overflow:hidden;border-radius:6px;
+ padding:0;max-width:none;will-change:transform
+}
+.studioReview .travellingPrint.mount>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.studioReview:has(.travellingPrint) .peek{visibility:hidden;opacity:0;transition:none}
